@@ -115,8 +115,9 @@ export class EmbedDescriptor {
   }
 
   matcher(url: string): false | RegExpMatchArray {
-    const settingsDomainRegex = this.settings?.url
-      ? urlRegex(this.settings?.url)
+    const installationUrl = this.instanceUrl ?? this.settings?.url;
+    const settingsDomainRegex = installationUrl
+      ? urlRegex(installationUrl)
       : undefined;
 
     const regexes = settingsDomainRegex
